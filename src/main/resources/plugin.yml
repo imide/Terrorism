@@ -1,0 +1,6 @@
+name: Terrorism
+version: '1.0-SNAPSHOT'
+main: com.earthpol.terrorism.Terrorism
+api-version: '1.21'
+load: STARTUP
+authors: [ imide ]
