@@ -9,6 +9,7 @@ import co.aikar.commands.annotation.Description
 import co.aikar.commands.annotation.HelpCommand
 import co.aikar.commands.annotation.Name
 import co.aikar.commands.annotation.Optional
+import co.aikar.commands.annotation.Syntax
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
 import net.kyori.adventure.text.Component
@@ -51,13 +52,6 @@ class TerrorizeCommand(
             )
         )
         return
-    }
-
-    @CommandAlias("tactics|tactics list|list")
-    @CommandPermission("terrorism.use")
-    @Description("Lists all registered tactics")
-    private fun handle(sender: CommandSender, @Optional @Name("page") page: Int = 1) {
-        val tactics = tacticsList
     }
 
 }

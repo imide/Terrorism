@@ -16,7 +16,6 @@ class WolfRainTactic() : Tactic {
     override val desc: String = "rain down wolves"
 
     override fun execute(sender: CommandSender, target: Player) {
-        val location: Location = target.location
 
         // Play weird sound (sound tbd)
 
@@ -24,6 +23,8 @@ class WolfRainTactic() : Tactic {
         val wolves: MutableList<Entity?> = ArrayList()
 
         for (i in 1..10) {
+            // Follow the player
+            val location: Location = target.location
             wolves.add(location.world.spawnEntity(location.add(0.0, 20.0, 0.0), EntityType.WOLF))
         }
 
