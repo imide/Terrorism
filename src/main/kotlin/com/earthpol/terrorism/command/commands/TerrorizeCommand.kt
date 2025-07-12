@@ -17,7 +17,7 @@ import org.koin.core.annotation.Single
 
 @Suppress("Unused")
 @CommandAlias("terror|terrorize")
-@CommandPermission("terrorism.use")
+@CommandPermission("com.earthpol.terrorism.use")
 @Description("Beings to 'terrorize' another player. Picks a random tactic if none is specified.")
 @Single
 class TerrorizeCommand(

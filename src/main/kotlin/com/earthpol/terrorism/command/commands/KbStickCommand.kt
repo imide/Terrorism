@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack
 
 @Suppress("Unused")
 @CommandAlias("kbstick|knockbackstick")
-@CommandPermission("terrorism.use")
+@CommandPermission("com.earthpol.terrorism.use")
 class KbStickCommand : BaseCommand() {
     @Default
     fun handle(sender: CommandSender) {

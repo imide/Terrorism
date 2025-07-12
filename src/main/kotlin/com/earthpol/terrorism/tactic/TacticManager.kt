@@ -1,6 +1,8 @@
 package com.earthpol.terrorism.tactic
 
 import com.earthpol.terrorism.Terrorism
+import com.earthpol.terrorism.tactic.tactics.BatTrickTactic
+import com.earthpol.terrorism.tactic.tactics.FakeLevitationTactic
 import com.earthpol.terrorism.tactic.tactics.WolfRainTactic
 import org.koin.core.annotation.Single
 
@@ -11,6 +13,8 @@ class TacticManager(
     private val tactics = mutableMapOf<String, Tactic>()
     fun register() {
         registerTactic(WolfRainTactic())
+        registerTactic(BatTrickTactic())
+        registerTactic(FakeLevitationTactic())
     }
 
     private fun registerTactic(tactic: Tactic) {

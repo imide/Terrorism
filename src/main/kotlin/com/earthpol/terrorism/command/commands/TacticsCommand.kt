@@ -22,7 +22,7 @@ import org.koin.core.annotation.Single
 @Suppress("Unused")
 @Single
 @CommandAlias("tactics")
-@CommandPermission("terrorism.use")
+@CommandPermission("com.earthpol.terrorism.use")
 class TacticsCommand(
     val plugin: Terrorism
 ) : BaseCommand() {
