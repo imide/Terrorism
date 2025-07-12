@@ -10,7 +10,6 @@ import org.bukkit.potion.PotionEffectType
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
-
 class FakeLevitationTactic : Tactic {
     private val scheduler = Executors.newSingleThreadScheduledExecutor()
 
@@ -24,7 +23,9 @@ class FakeLevitationTactic : Tactic {
         // execute max levitation
         target.addPotionEffect(
             PotionEffect(
-                PotionEffectType.LEVITATION, 80, 255 // 4 seconds
+                PotionEffectType.LEVITATION,
+                80,
+                255 // 4 seconds
             )
         )
 
@@ -37,6 +38,5 @@ class FakeLevitationTactic : Tactic {
                 Component.text("jk lol", NamedTextColor.GREEN)
             )
         }, 2, TimeUnit.SECONDS)
-
     }
 }

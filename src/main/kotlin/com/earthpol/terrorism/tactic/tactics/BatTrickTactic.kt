@@ -23,7 +23,7 @@ class BatTrickTactic : Tactic {
 
         val bats: MutableList<Entity?> = ArrayList()
 
-       repeat(10) {
+        repeat(10) {
             bats.add(location.world.spawnEntity(location.add(0.0, 1.0, 0.0), EntityType.BAT))
         }
 
@@ -34,6 +34,5 @@ class BatTrickTactic : Tactic {
                 }
             }
         }, 10, TimeUnit.SECONDS)
-
     }
 }
