@@ -1,4 +1,4 @@
-package com.earthpol.terrorism.tactics
+package com.earthpol.terrorism.tactic
 
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player

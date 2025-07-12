@@ -1,4 +1,4 @@
-package com.earthpol.terrorism.commands
+package com.earthpol.terrorism.command.commands
 
 import co.aikar.commands.BaseCommand
 import co.aikar.commands.annotation.CommandAlias

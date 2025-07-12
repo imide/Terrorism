@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     kotlin("jvm") version "2.2.0"
     alias(libs.plugins.indra) apply false
@@ -35,13 +37,15 @@ dependencies {
     api("io.insert-koin", "koin-annotations", "2.1.0")
     ksp("io.insert-koin", "koin-ksp-compiler", "2.1.0")
 
-    compileOnly("io.papermc.paper:paper-api:1.21.5-R0.1-SNAPSHOT")
+    compileOnly("dev.folia", "folia-api", "1.21.5-R0.1-SNAPSHOT")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
     implementation("com.github.Anon8281:UniversalScheduler:0.1.7")
 }
 
 tasks {
+
     shadowJar {
         mergeServiceFiles()
         archiveClassifier.set(null as String?)
@@ -49,7 +53,6 @@ tasks {
 
         val prefix = "${project.group}.${project.name.lowercase()}.lib"
         sequenceOf(
-            "net.kyori",
             "org.koin",
             "kotlin",
             "io.papermc"
@@ -89,9 +92,14 @@ tasks {
     }
 }
 
-val targetJavaVersion = 21
 kotlin {
-    jvmToolchain(targetJavaVersion)
+    jvmToolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_21
+        freeCompilerArgs = listOf("-Xjdk-release=21")
+    }
 }
 
 tasks.build {

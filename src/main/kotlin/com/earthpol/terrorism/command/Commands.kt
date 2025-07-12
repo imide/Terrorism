@@ -1,18 +1,26 @@
-package com.earthpol.terrorism.commands
+package com.earthpol.terrorism.command
 
 import co.aikar.commands.PaperCommandManager
 import com.earthpol.terrorism.Terrorism
-import com.earthpol.terrorism.tactics.TacticManager
+import com.earthpol.terrorism.command.commands.KbStickCommand
+import com.earthpol.terrorism.command.commands.TerrorizeCommand
 import org.koin.core.annotation.Single
 import org.koin.core.context.loadKoinModules
 import org.koin.dsl.module
 @Single
-class Commands(val plugin: Terrorism) {
-
+class Commands(
+    private val plugin: Terrorism,
+) {
     val commandManager: PaperCommandManager = PaperCommandManager(plugin)
     init {
+        var tacticsNameList: List<String> = plugin.tactics.getAllTactics().map { it.name }
+
         commandManager.enableUnstableAPI("brigadier")
         commandManager.enableUnstableAPI("help")
+
+        commandManager.commandCompletions.registerAsyncCompletion("tactics", {
+            return@registerAsyncCompletion tacticsNameList
+        })
 
         loadKoinModules(
             module {
@@ -26,7 +34,7 @@ class Commands(val plugin: Terrorism) {
     private fun registerCommands() {
         setOf(
             KbStickCommand(),
-            TerrorizeCommand(),
+            TerrorizeCommand(plugin),
 //            ConfigCommands()
         ).forEach(commandManager::registerCommand)
     }
