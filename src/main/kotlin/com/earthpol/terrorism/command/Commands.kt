@@ -3,6 +3,7 @@ package com.earthpol.terrorism.command
 import co.aikar.commands.PaperCommandManager
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.command.commands.KbStickCommand
+import com.earthpol.terrorism.command.commands.TacticsCommand
 import com.earthpol.terrorism.command.commands.TerrorizeCommand
 import org.koin.core.annotation.Single
 import org.koin.core.context.loadKoinModules
@@ -35,6 +36,7 @@ class Commands(
         setOf(
             KbStickCommand(),
             TerrorizeCommand(plugin),
+            TacticsCommand(plugin),
 //            ConfigCommands()
         ).forEach(commandManager::registerCommand)
     }

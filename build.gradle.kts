@@ -2,19 +2,18 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm") version "2.2.0"
-    alias(libs.plugins.indra) apply false
-    alias(libs.plugins.indraGit)
     alias(libs.plugins.shadow)
-    alias(libs.plugins.spotless)
     alias(libs.plugins.ksp)
+    id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("xyz.jpenilla.run-paper") version "2.3.1"
 }
 
 group = "com.earthpol"
-version = "1.0-SNAPSHOT"
+version = "0.1.0"
 
 repositories {
     mavenCentral()
+
     maven("https://repo.papermc.io/repository/maven-public/") {
         name = "papermc-repo"
     }
@@ -37,6 +36,9 @@ dependencies {
     api("io.insert-koin", "koin-annotations", "2.1.0")
     ksp("io.insert-koin", "koin-ksp-compiler", "2.1.0")
 
+    detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:1.23.8")
+    detekt("io.gitlab.arturbosch.detekt:detekt-cli:1.23.8")
+
     compileOnly("dev.folia", "folia-api", "1.21.5-R0.1-SNAPSHOT")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
@@ -55,7 +57,9 @@ tasks {
         sequenceOf(
             "org.koin",
             "kotlin",
-            "io.papermc"
+            "io.papermc",
+            "co.aikar",
+            "com.github.Anon8281"
         ).forEach { pkg ->
             relocate(pkg, "$prefix.$pkg")
         }
@@ -63,6 +67,7 @@ tasks {
         dependencies {
             exclude(dependency("org.jetbrains:annotations"))
             exclude(dependency("io.insert-koin:koin-annotations"))
+            exclude(dependency("io.gitlab.arturbosch.detekt:detekt-cli"))
         }
     }
 
@@ -74,22 +79,12 @@ tasks {
         // Your plugin's jar (or shadowJar if present) will be used automatically.
         minecraftVersion("1.21.5")
     }
-    spotless {
-        val overrides = mapOf(
-            "ktlint_standard_filename" to "disabled",
-            "ktlint_standard_trailing-comma-on-call-site" to "disabled",
-            "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
-        )
+}
 
-        kotlin {
-            targetExclude("build/**")
-
-            ktlint(libs.versions.ktlint.get()).editorConfigOverride(overrides)
-        }
-        kotlinGradle {
-            ktlint(libs.versions.ktlint.get()).editorConfigOverride(overrides)
-        }
-    }
+detekt {
+    toolVersion = " 1.23.8"
+    config.setFrom(file("detekt.yml"))
+    buildUponDefaultConfig = true
 }
 
 kotlin {

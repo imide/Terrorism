@@ -6,10 +6,7 @@ import co.aikar.commands.annotation.CommandCompletion
 import co.aikar.commands.annotation.CommandPermission
 import co.aikar.commands.annotation.Default
 import co.aikar.commands.annotation.Description
-import co.aikar.commands.annotation.HelpCommand
-import co.aikar.commands.annotation.Name
 import co.aikar.commands.annotation.Optional
-import co.aikar.commands.annotation.Syntax
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
 import net.kyori.adventure.text.Component
@@ -31,7 +28,7 @@ class TerrorizeCommand(
 
     @Default
     @CommandCompletion("@players @tactics")
-    private fun handle(
+    fun handle(
         sender: CommandSender,
         target: Player,
         @Optional tacticName: String?
@@ -53,5 +50,4 @@ class TerrorizeCommand(
         )
         return
     }
-
 }

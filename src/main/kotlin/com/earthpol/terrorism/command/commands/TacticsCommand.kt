@@ -4,9 +4,10 @@ import co.aikar.commands.BaseCommand
 import co.aikar.commands.annotation.CommandAlias
 import co.aikar.commands.annotation.CommandCompletion
 import co.aikar.commands.annotation.CommandPermission
+import co.aikar.commands.annotation.Default
 import co.aikar.commands.annotation.Description
 import co.aikar.commands.annotation.Name
-import co.aikar.commands.annotation.Optional
+import co.aikar.commands.annotation.Subcommand
 import co.aikar.commands.annotation.Syntax
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
@@ -16,18 +17,20 @@ import net.kyori.adventure.text.event.HoverEvent
 import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.TextDecoration
 import org.bukkit.command.CommandSender
+import org.koin.core.annotation.Single
 
+@Suppress("Unused")
+@Single
+@CommandAlias("tactics")
+@CommandPermission("terrorism.use")
 class TacticsCommand(
     val plugin: Terrorism
 ) : BaseCommand() {
     private var tacticsList: List<Tactic> = plugin.tactics.getAllTactics()
 
-    @CommandAlias("tactics|tactics list|list")
-    @CommandPermission("terrorism.use")
-    @CommandCompletion("range:1-10")
-    @Syntax("[page]")
     @Description("Lists all registered tactics")
-    private fun handle(sender: CommandSender, @Optional @Name("page") page: Int = 1) {
+    @Default
+    fun handle(sender: CommandSender, page: Int?) {
         val tactics = tacticsList
 
         if (tacticsList.isEmpty()) {
@@ -36,17 +39,52 @@ class TacticsCommand(
             )
             return
         }
+        if (page == null) {
+            showPaginatedList(sender, tactics, 1)
+        } else {
+            showPaginatedList(sender, tactics, page)
+        }
+    }
 
-        showPaginatedList(sender, tactics, page)
+    @Subcommand("info")
+    @CommandCompletion("@tactics")
+    @Description("get detailed info about a specific tactic")
+    @Syntax("<tactic>")
+    fun handle(sender: CommandSender, @Name("tactic") tacticName: String) {
+        val tactic = tacticsList.find { it.name == tacticName }
+        if (tactic == null) {
+            sender.sendMessage(
+                Component.text("Tactic '", NamedTextColor.RED)
+                    .append(Component.text(tacticName, NamedTextColor.YELLOW))
+                    .append(Component.text("' not found!", NamedTextColor.RED))
+            )
+            return
+        }
+
+        sender.sendMessage(
+            Component.text("=== Tactic Info ===", NamedTextColor.GOLD, TextDecoration.BOLD)
+        )
+        sender.sendMessage(
+            Component.text("Name: ", NamedTextColor.GRAY)
+                .append(Component.text(tactic.name, NamedTextColor.WHITE, TextDecoration.BOLD))
+        )
+        sender.sendMessage(
+            Component.text("Description: ", NamedTextColor.GRAY)
+                .append(Component.text(tactic.desc, NamedTextColor.WHITE))
+        )
+        sender.sendMessage(
+            Component.text("Usage: ", NamedTextColor.GRAY)
+                .append(Component.text("/terrorize <player> ${tactic.name}", NamedTextColor.WHITE))
+        )
     }
 
     private fun showPaginatedList(sender: CommandSender, tactics: List<Tactic>, page: Int) {
         val sortedTactics = tactics.sortedBy { it.name }
-        val totalPages = (sortedTactics.size + 5 - 1) / 5
+        val totalPages = (sortedTactics.size + MAX_TACTICS_PER_PAGE - 1) / MAX_TACTICS_PER_PAGE
         val actualPage = page.coerceIn(1, totalPages)
 
-        val startIndex = (actualPage - 1) * 5
-        val endIndex = (startIndex + 5).coerceAtMost(sortedTactics.size)
+        val startIndex = (actualPage - 1) * MAX_TACTICS_PER_PAGE
+        val endIndex = (startIndex + MAX_TACTICS_PER_PAGE).coerceAtMost(sortedTactics.size)
         val tacticsOnPage = sortedTactics.subList(startIndex, endIndex)
 
         // main
@@ -74,8 +112,9 @@ class TacticsCommand(
                             .clickEvent(ClickEvent.runCommand("/tactics info ${tactic.name}"))
                             .hoverEvent(
                                 HoverEvent.showText(
-                                Component.text("Click for more info", NamedTextColor.GRAY)
-                            ))
+                                    Component.text("Click for more info", NamedTextColor.GRAY)
+                                )
+                            )
                     )
             )
             sender.sendMessage(
@@ -89,16 +128,29 @@ class TacticsCommand(
         }
 
         sender.sendMessage(Component.empty())
+
+        showNav(actualPage, totalPages)
+
+        // usage info
+        sender.sendMessage(Component.empty())
+        sender.sendMessage(
+            Component.text("Usage: ", NamedTextColor.GRAY)
+                .append(Component.text("/terrorize <player> <tactic>", NamedTextColor.WHITE))
+        )
+
+        sender.sendMessage(Component.text("Click tactic names for more info", NamedTextColor.DARK_GRAY))
     }
 
-    private fun showNav(sender: CommandSender, currentPage: Int, totalPages: Int) {
+    private fun showNav(currentPage: Int, totalPages: Int) {
         val navigation = Component.text("[ ", NamedTextColor.GRAY)
 
         if (currentPage > 1) {
             navigation.append(
                 Component.text("← Previous", NamedTextColor.GREEN)
                     .clickEvent(ClickEvent.runCommand("/tactics ${currentPage - 1}"))
-                    .hoverEvent(HoverEvent.showText(Component.text("Go to page ${currentPage - 1}", NamedTextColor.GRAY)))
+                    .hoverEvent(
+                        HoverEvent.showText(Component.text("Go to page ${currentPage - 1}", NamedTextColor.GRAY))
+                    )
             )
         } else {
             navigation.append(Component.text("← Previous", NamedTextColor.DARK_GRAY))
@@ -124,10 +176,14 @@ class TacticsCommand(
     }
     private fun getPageRange(currentPage: Int, totalPages: Int): List<Int> {
         return when {
-            totalPages <= 5 -> (1..totalPages).toList()
+            totalPages <= MAX_TACTICS_PER_PAGE -> (1..totalPages).toList()
             currentPage <= 3 -> (1..4).toList() + listOf(totalPages)
             currentPage >= totalPages - 2 -> listOf(1) + ((totalPages - 3)..totalPages).toList()
             else -> listOf(1, currentPage - 1, currentPage, currentPage + 1, totalPages)
         }
+    }
+
+    companion object {
+        private const val MAX_TACTICS_PER_PAGE = 5
     }
 }

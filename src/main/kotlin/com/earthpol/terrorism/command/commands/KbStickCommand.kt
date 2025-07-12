@@ -16,7 +16,7 @@ import org.bukkit.inventory.ItemStack
 @CommandPermission("terrorism.use")
 class KbStickCommand : BaseCommand() {
     @Default
-    private fun handle(sender: CommandSender) {
+    fun handle(sender: CommandSender) {
         if (sender !is Player) {
             sender.sendMessage(Component.text("You cannot run this command from console."))
             return
