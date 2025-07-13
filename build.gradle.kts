@@ -25,10 +25,6 @@ repositories {
     maven("https://repo.aikar.co/content/groups/aikar/") {
         name = "aikar-repo"
     }
-    maven("https://jitpack.io") {
-        name = "jitpack"
-        content { includeGroupByRegex("com\\.github\\..*") }
-    }
 }
 
 dependencies {
@@ -45,7 +41,8 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
-    implementation("com.github.Anon8281:UniversalScheduler:0.1.7")
+
+    implementation("com.cjcrafter:foliascheduler:0.7.2")
 }
 
 tasks {
@@ -59,9 +56,9 @@ tasks {
         sequenceOf(
             "org.koin",
             "kotlin",
-            "io.papermc",
+            "dev.folia",
             "co.aikar",
-            "com.github.Anon8281"
+            "com.cjcrafter.foliascheduler"
         ).forEach { pkg ->
             relocate(pkg, "$prefix.$pkg")
         }
@@ -87,6 +84,7 @@ detekt {
     toolVersion = " 1.23.8"
     config.setFrom(file("detekt.yml"))
     buildUponDefaultConfig = true
+    autoCorrect = true
 }
 
 kotlin {

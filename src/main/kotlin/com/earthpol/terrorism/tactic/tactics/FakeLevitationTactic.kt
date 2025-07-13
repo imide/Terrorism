@@ -1,5 +1,7 @@
 package com.earthpol.terrorism.tactic.tactics
 
+import com.cjcrafter.foliascheduler.TaskImplementation
+import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -7,11 +9,9 @@ import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
-import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
 
-class FakeLevitationTactic : Tactic {
-    private val scheduler = Executors.newSingleThreadScheduledExecutor()
+class FakeLevitationTactic(override val plugin: Terrorism) : Tactic {
+    private val scheduler = plugin.scheduler
 
     override val name = "levitation"
     override val desc = "Fakes max levitation for a few seconds"
@@ -29,14 +29,14 @@ class FakeLevitationTactic : Tactic {
             )
         )
 
-        scheduler.schedule({
+        scheduler.region(location).runDelayed({ task: TaskImplementation<Void?>? ->
             target.clearActivePotionEffects()
 
-            target.teleport(location)
+            target.teleportAsync(location)
 
             target.sendMessage(
                 Component.text("jk lol", NamedTextColor.GREEN)
             )
-        }, 2, TimeUnit.SECONDS)
+        }, 2 * 20L)
     }
 }

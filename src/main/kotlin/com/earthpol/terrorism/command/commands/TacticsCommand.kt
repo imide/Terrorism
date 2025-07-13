@@ -7,6 +7,7 @@ import co.aikar.commands.annotation.CommandPermission
 import co.aikar.commands.annotation.Default
 import co.aikar.commands.annotation.Description
 import co.aikar.commands.annotation.Name
+import co.aikar.commands.annotation.Optional
 import co.aikar.commands.annotation.Subcommand
 import co.aikar.commands.annotation.Syntax
 import com.earthpol.terrorism.Terrorism
@@ -30,7 +31,7 @@ class TacticsCommand(
 
     @Description("Lists all registered tactics")
     @Default
-    fun handle(sender: CommandSender, page: Int?) {
+    fun handle(sender: CommandSender, @Optional page: Int?) {
         val tactics = tacticsList
 
         if (tacticsList.isEmpty()) {
