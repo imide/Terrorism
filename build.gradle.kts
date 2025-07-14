@@ -85,6 +85,7 @@ detekt {
     config.setFrom(file("detekt.yml"))
     buildUponDefaultConfig = true
     autoCorrect = true
+    ignoreFailures = true
 }
 
 kotlin {

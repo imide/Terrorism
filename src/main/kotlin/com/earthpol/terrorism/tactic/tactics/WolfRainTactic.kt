@@ -21,7 +21,7 @@ class WolfRainTactic(override val plugin: Terrorism) : Tactic {
         // store the spawned dogs
         val wolves: MutableList<Entity> = ArrayList()
 
-        var location: Location = target.location
+        var location: Location
 
         for (ignored in 0..10) {
             // Follow the player
@@ -35,7 +35,6 @@ class WolfRainTactic(override val plugin: Terrorism) : Tactic {
                     if (wolf.isValid && !wolf.isDead) {
                         wolf.remove()
                     }
-
                 },
                 12 * 20L
             )
