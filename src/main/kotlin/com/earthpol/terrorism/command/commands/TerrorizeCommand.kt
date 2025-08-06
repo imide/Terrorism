@@ -7,12 +7,12 @@ import co.aikar.commands.annotation.CommandPermission
 import co.aikar.commands.annotation.Default
 import co.aikar.commands.annotation.Description
 import co.aikar.commands.annotation.Optional
+import co.aikar.commands.annotation.Syntax
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.command.CommandSender
-import org.bukkit.entity.Player
 import org.koin.core.annotation.Single
 
 @Suppress("Unused")
@@ -28,23 +28,44 @@ class TerrorizeCommand(
 
     @Default
     @CommandCompletion("@players @tactics")
+    @Syntax("<player> [tactic]")
     fun handle(
-        sender: CommandSender,
-        target: Player,
-        @Optional tacticName: String?
+        target: String,
+        @Optional tacticName: String?,
+        sender: CommandSender
     ) {
-        var tacticToExecute: Tactic
-
-        if (tacticName != null && tacticsNameList.contains(tacticName)) {
-            tacticToExecute = plugin.tactics.getTactic(tacticName)
-        } else {
-            tacticToExecute = plugin.tactics.getRandomTactic()
+        if (sender !is org.bukkit.entity.Player) {
+            sender.sendMessage(Component.text("You cannot run this command from console."))
+            return
         }
 
-        tacticToExecute.execute(sender, target)
+        val targetUser = plugin.server.getPlayer(target)
+
+        if (targetUser == null) {
+            sender.sendMessage(Component.text("Player '$target' not found!", NamedTextColor.RED))
+            return
+        }
+
+        val tacticToExecute: Tactic = when {
+            tacticName == null -> plugin.tactics.getRandomTactic()
+            tacticsNameList.contains(tacticName) -> plugin.tactics.getTactic(tacticName)
+            !tacticsNameList.contains(tacticName) -> {
+                sender.sendMessage(
+                    Component.text(
+                        "Tactic '$tacticName' not found!",
+                        NamedTextColor.RED
+                    )
+                )
+                plugin.logger.warning("Tactic '$tacticName' not found! Sender: ${sender.name}, Target: $target")
+                return
+            }
+            else -> return
+        }
+
+        tacticToExecute.execute(targetUser)
         sender.sendMessage(
             Component.text(
-                "Successfully executed tactic '${tacticToExecute.name}' on ${target.name}.",
+                "Successfully executed tactic '${tacticToExecute.name}' on $target.",
                 NamedTextColor.GREEN
             )
         )

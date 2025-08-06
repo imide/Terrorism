@@ -46,11 +46,14 @@ dependencies {
 }
 
 tasks {
-
     shadowJar {
         mergeServiceFiles()
         archiveClassifier.set(null as String?)
         archiveBaseName.set(project.name) // Use uppercase name for final jar
+
+        manifest {
+            attributes["paperweight-mappings-namespace"] = "mojang"
+        }
 
         val prefix = "${project.group}.${project.name.lowercase()}.lib"
         sequenceOf(
@@ -95,6 +98,7 @@ kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_21
         freeCompilerArgs = listOf("-Xjdk-release=21")
+        javaParameters = true
     }
 }
 

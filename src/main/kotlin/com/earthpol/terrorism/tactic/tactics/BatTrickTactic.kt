@@ -4,7 +4,6 @@ import com.cjcrafter.foliascheduler.TaskImplementation
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
 import org.bukkit.Sound
-import org.bukkit.command.CommandSender
 import org.bukkit.entity.Entity
 import org.bukkit.entity.EntityType
 import org.bukkit.entity.Player
@@ -15,7 +14,7 @@ class BatTrickTactic(override val plugin: Terrorism) : Tactic {
     override val name = "battrick"
     override val desc = "spawns a bunch of bats"
 
-    override fun execute(sender: CommandSender, target: Player) {
+    override fun execute(target: Player) {
         val location = target.location
 
         // play weird noise

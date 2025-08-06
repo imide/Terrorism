@@ -4,7 +4,6 @@ import com.cjcrafter.foliascheduler.TaskImplementation
 import com.earthpol.terrorism.Terrorism
 import com.earthpol.terrorism.tactic.Tactic
 import org.bukkit.Location
-import org.bukkit.command.CommandSender
 import org.bukkit.entity.Entity
 import org.bukkit.entity.EntityType
 import org.bukkit.entity.Player
@@ -15,7 +14,7 @@ class WolfRainTactic(override val plugin: Terrorism) : Tactic {
     override val name: String = "wolfrain"
     override val desc: String = "rain down wolves"
 
-    override fun execute(sender: CommandSender, target: Player) {
+    override fun execute(target: Player) {
         // Play weird sound (sound tbd)
 
         // store the spawned dogs
